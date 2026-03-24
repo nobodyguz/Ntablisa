@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Режа жадвали</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --border: #2a2a33;
+    --accent: #c8a96e;
+    --accent2: #7e6cf0;
+    --text: #e8e6f0;
+    --muted: #888899;
+    --row-hover: #1e1e26;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 60px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .noise {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    opacity: 0.4;
+  }
+
+  .wrapper {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 860px;
+  }
+
+  header {
+    margin-bottom: 48px;
+    display: flex; align-items: flex-end; gap: 20px;
+  }
+
+  .header-accent {
+    width: 4px; height: 52px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: linear-gradient(90deg, #1c1c24, #19191f);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  thead th:nth-child(2) { width: 170px; }
+  thead th:nth-child(3) { width: 130px; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.18s;
+    animation: fadeUp 0.4s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  tbody tr:nth-child(1) { animation-delay: 0.05s; }
+  tbody tr:nth-child(2) { animation-delay: 0.10s; }
+  tbody tr:nth-child(3) { animation-delay: 0.15s; }
+  tbody tr:nth-child(4) { animation-delay: 0.20s; }
+  tbody tr:nth-child(5) { animation-delay: 0.25s; }
+  tbody tr:nth-child(6) { animation-delay: 0.30s; }
+  tbody tr:nth-child(7) { animation-delay: 0.35s; }
+  tbody tr:nth-child(8) { animation-delay: 0.40s; }
+  tbody tr:nth-child(9) { animation-delay: 0.45s; }
+  tbody tr:nth-child(10) { animation-delay: 0.50s; }
+  tbody tr:nth-child(11) { animation-delay: 0.55s; }
+  tbody tr:nth-child(12) { animation-delay: 0.60s; }
+  tbody tr:nth-child(13) { animation-delay: 0.65s; }
+  tbody tr:nth-child(14) { animation-delay: 0.70s; }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--row-hover); }
+
+  td {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    vertical-align: middle;
+  }
+
+  .num {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+    width: 32px;
+    text-align: center;
+    padding-right: 4px;
+  }
+
+  .task { color: var(--text); }
+
+  .time-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .t-week  { background: rgba(200, 169, 110, 0.12); color: var(--accent); border: 1px solid rgba(200,169,110,0.25); }
+  .t-month { background: rgba(126, 108, 240, 0.12); color: #a898ff; border: 1px solid rgba(126,108,240,0.25); }
+  .t-year  { background: rgba(80, 180, 160, 0.12); color: #6ecab4; border: 1px solid rgba(80,180,160,0.25); }
+  .t-none  { background: transparent; color: var(--muted); border: 1px solid transparent; font-size: 0.75rem; }
+
+  .price {
+    font-weight: 500;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .price-empty {
+    color: var(--border);
+    font-size: 0.8rem;
+  }
+
+  footer {
+    margin-top: 32px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 36px 12px; }
+    td, thead th { padding: 12px 12px; }
+    .num { display: none; }
+    h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrapper">
+
+  <header>
+    <div class="header-accent"></div>
+    <div>
+      <h1>Режа <span>жадвали</span></h1>
+      <div class="subtitle">Вазифалар ва муддатлар</div>
+    </div>
+  </header>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Вазифа</th>
+          <th>Муддат</th>
+          <th>Нарх</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="task">Камра 100% озимизга отиши керак кодлари билан</td>
+          <td><span class="time-badge t-week">7 кун ичида</span></td>
+          <td class="price">300$</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="task">Ешикни кулфини алмаштириш акфа (кириш)</td>
+          <td><span class="time-badge t-week">7 кун ичида</span></td>
+          <td class="price">200 000</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="task">Компютер телефонларни анализ килиб малумотга ега булиш</td>
+          <td><span class="time-badge t-week">5 кун ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="task">Кресло усталарини копайтириш УЗ/РУ лардан</td>
+          <td><span class="time-badge t-month">2 ой ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="task">Доконга бирхафталик мол олиб койиш</td>
+          <td><span class="time-badge t-month">2–3 ой ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="task">Хамма Савдогарлар билан ишлаб насияга товар олиш</td>
+          <td><span class="time-badge t-month">2–3 ой ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="task">Хамма молларни тизим билан олиш</td>
+          <td><span class="time-badge t-month">2–3 ой ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="task">Савдогарлар билан ишлаб 3 ойда тизимлаштириб олиш</td>
+          <td><span class="time-badge t-month">3 ой ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="task">Тизим. Поиск. Хитой тили. Инглиз тили.</td>
+          <td><span class="time-badge t-none">—</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="task">Тизим</td>
+          <td><span class="time-badge t-month">3 ой</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="task">Поиск</td>
+          <td><span class="time-badge t-month">3 ой</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="task">Инглиз тили</td>
+          <td><span class="time-badge t-year">1 йил</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td class="task">Хитой тили</td>
+          <td><span class="time-badge t-year">1 йил</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td class="task">Хитойдан мол олиб келиб сотиш</td>
+          <td><span class="time-badge t-year">1–2 йил ичида</span></td>
+          <td class="price-empty">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>Жами 14 та вазифа &nbsp;·&nbsp; Ранглар: <span style="color:var(--accent)">■</span> кунлар &nbsp; <span style="color:#a898ff">■</span> ойлар &nbsp; <span style="color:#6ecab4">■</span> йиллар</p>
+  </footer>
+
+</div>
+</body>
+</html>
